@@ -33,6 +33,24 @@ app.use('/api', limiter);
 // Routes
 app.use('/api/v1', v1Router);
 
+// Health Check / Root route
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'SSO API is running successfully on Vercel',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Health Check / Root route
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'SSO API is running successfully on Vercel',
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // Handle 404
 app.all('*', (req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
