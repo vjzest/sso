@@ -41,14 +41,21 @@ app.all('*', (req: Request, res: Response, next: NextFunction) => {
 // Error handling middleware
 app.use(errorHandler);
 
-const server = app.listen(config.port, () => {
-  console.log(`Server is running on port ${config.port}`);
-});
+const port = config.port || 5000;
 
-process.on('unhandledRejection', (err: Error) => {
-  console.log('UNHANDLED REJECTION! 💥 Shutting down...');
-  console.log(err.name, err.message);
-  server.close(() => {
-    process.exit(1);
+// Only listen if not running in a serverless environment (like Vercel)
+if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+  const server = app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
   });
-});
+
+  process.on('unhandledRejection', (err: Error) => {
+    console.log('UNHANDLED REJECTION! 💥 Shutting down...');
+    console.log(err.name, err.message);
+    server.close(() => {
+      process.exit(1);
+    });
+  });
+}
+
+export default app;
